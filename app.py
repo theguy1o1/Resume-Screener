@@ -285,6 +285,12 @@ button:focus-visible, [role="radio"]:focus-visible, label:focus-within { outline
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---- NEW FIX: Force ONLY the Job Description text to be white ---- */
+.stTextArea textarea {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
 </style>
 """,
     unsafe_allow_html=True,
