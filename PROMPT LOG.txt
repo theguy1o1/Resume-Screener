@@ -2,10 +2,13 @@
 Prompt1>>>Build an ai resume screening system,(plan first then code) with the following tools-(python, nlp, pdf parser,  a free ai api)
                                                                                                                                                                                    
 The project must be able to perform the following functions-    
-1) compare job description against candidate resume                                                                                     2) compare relevant skills and experience                                                                                                      3) Highlight candidates that match ,provide a match percentage and also show the relevant skills that they possess                                                                                                                                   4) the user can upload and edit the job descriptions                                                                                           5) the user can upload multiple pdfs(resume) of multiple candidates. The ai must read through all, compare them, and come back with the results.    
+1) compare job description against candidate resume                                                                                   
+2) compare relevant skills and experience                                                                                                      
+3) Highlight candidates that match ,provide a match percentage and also show the relevant skills that they possess                                                  4) the user can upload and edit the job descriptions                                                                                           
+5) the user can upload multiple pdfs(resume) of multiple candidates. The ai must read through all, compare them, and come back with the results.    
                                                      
 Constraints:
-                                                                                                                                                                            The project is to be later uploaded to a github repo later(no connection or access required now), the api must be optimised to use least amount of tokens as we will be using be operating  on a free version, use api key(gsk_e5MO1mFYdr3Bvxxj4S2hWGdyb3FYXCBpLTztwteC2BX----------)
+                                                                                                                                                                    The project is to be later uploaded to a github repo later(no connection or access required now), the api must be optimised to use least amount of tokens as we will be using be operating  on a free version, use api key(gsk_e5MO1mFYdr3Bvxxj4S2hWGdyb3FYXCBpLTztwteC2BX----------)
 
 
 Design and ui:
