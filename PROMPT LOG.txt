@@ -1,0 +1,49 @@
+﻿PROMPT LOG
+Prompt1>>>Build an ai resume screening system,(plan first then code) with the following tools-(python, nlp, pdf parser,  a free ai api)
+                                                                                                                                                                                   
+The project must be able to perform the following functions-    
+1) compare job description against candidate resume                                                                                     2) compare relevant skills and experience                                                                                                      3) Highlight candidates that match ,provide a match percentage and also show the relevant skills that they possess                                                                                                                                   4) the user can upload and edit the job descriptions                                                                                           5) the user can upload multiple pdfs(resume) of multiple candidates. The ai must read through all, compare them, and come back with the results.    
+                                                     
+Constraints:
+                                                                                                                                                                            The project is to be later uploaded to a github repo later(no connection or access required now), the api must be optimised to use least amount of tokens as we will be using be operating  on a free version, use api key(gsk_e5MO1mFYdr3Bvxxj4S2hWGdyb3FYXCBpLTztwteC2BX----------)
+
+
+Design and ui:
+
+
+Make the ui clean, minimal and never use gradients. strictly follow ASD-STE100 rules for writing strings and ensure the reading level is of  grade 8  level
+Keep the ux easy to understand and ensure its not overwhelming .
+
+
+
+
+
+
+
+
+Prompt2>>>Context: I have a working Streamlit Resume Screening app (app.py). It currently uses a basic UI. The backend logic (PDF parsing via PyPDF2, API calls to Groq, and JSON parsing) is fully functional and must be preserved exactly as is.
+Objective:  edit the app.py file to implement a modern, premium, and interactive UI/UX.
+UI/UX Requirements:
+1. Layout & Interactivity: Use st.tabs(["1. Job Setup", "2. Upload Resumes", "3. Results"]) to eliminate scrolling and create a step-by-step wizard feel. Use st.columns() where appropriate.
+2. Visual Design (Native Streamlit styling + minimal CSS): Inject a <style> block via st.markdown to apply a dark theme (BG: #0B0B0F, Surface: #16161C, Accent: #6366F1). Add CSS keyframes for a smooth fadeIn effect on the results tab. Add a subtle hover effect (transition: all 0.3s ease, slight lift) to buttons.
+3. Motion & Feedback: Wrap the Groq API call in st.spinner("Scanning resume against job description..."). Upon completion, trigger st.toast("Analysis complete!", icon="✅").
+4. Results Display: Replace plain text outputs with st.metric(label="Match Score", value="X%") and st.progress(score). Use st.success("Matched: [Skill]") and st.error("Missing: [Skill]") for visual skill badges.
+Technical Constraints:
+Keep all existing variable names, API logic, and PDF parsing functions intact.If a .env is missing, fall back to the existing local matching gracefully, but display the error using st.warning().CRITICAL: Output ONLY the complete, runnable Python code for app.py in a single code block. Do NOT write any explanations, intros, or outros. Do NOT use placeholders like # ... existing code here. I need to copy-paste the entire file directly.
+
+
+Prompt3>>>Task: I am going to paste a complete, working version of the code below. I want you to completely replace my current app with this exact code.
+
+
+Important Rules:
+1. Do not change any of the logic, variable names, or functions. 
+2. Keep all the specific colors I have used in the style section:
+   - Background: Soft cool grey-white (#F5F7FA)
+   - Main boxes/panels: Pure white (#FFFFFF)
+   - Primary Buttons/Accent: Calm blue (#4F6BED)
+   - Text: Dark slate (#1F2937)
+   - Light borders: (#E3E8EF)
+3. Keep all the icons and animations I have added:
+   - Icons: Keep the checkmark emoji in the pop-up notification (toast) when the analysis finishes.
+   - Animations: Keep the smooth "fade in" effect on the results section. Keep the smooth color-changing hover effects on the tabs, buttons, and file upload boxes.
+4. Do not try to improve or rewrite the code. Just give me the exact same code back in one single block so I can copy it.
