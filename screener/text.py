@@ -62,3 +62,11 @@ PART_TEXT = "Text match"
 PART_AI = "AI view"
 
 DOWNLOAD = "Download results (CSV)"
+SKIP_REASONS = {
+    "short": "{name} has too little text. The app skipped it.",
+    "long": "{name} is very long. It does not look like a resume. The app skipped it.",
+    "same_as_job": "{name} has the same text as the job description. The app skipped it.",
+    "job": "{name} looks like a job description. The app skipped it.",
+    "other": "{name} does not look like a resume. The app skipped it.",
+}
+NO_VALID = "The app found no valid resumes. Add resume PDFs and try again."
