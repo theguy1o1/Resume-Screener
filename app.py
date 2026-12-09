@@ -10,6 +10,7 @@ from screener import text as T
 from screener.jobs import delete_job, list_jobs, load_job, save_job
 from screener.pdf_reader import read_pdf
 from screener.pipeline import screen
+from screener.validator import check_resume
 
 st.set_page_config(page_title=T.APP_TITLE, layout="centered")
 
@@ -286,10 +287,49 @@ button:focus-visible, [role="radio"]:focus-visible, label:focus-within { outline
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* ---- NEW FIX: Force ONLY the Job Description text to be white ---- */
+/* ---- Text boxes: black text on a white box (job description and title) ---- */
 .stTextArea textarea {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    caret-color: #4F6BED;
+}
+.stTextInput input {
+    background-color: #FFFFFF !important;
+    color: #1F2937 !important;
+    -webkit-text-fill-color: #1F2937 !important;
+    caret-color: #4F6BED;
+}
+.stTextArea textarea::placeholder, .stTextInput input::placeholder {
+    color: #6B7280 !important;
+    -webkit-text-fill-color: #6B7280 !important;
+}
+
+/* ---- Upload boxes: blue button with white text, readable hint text ---- */
+[data-testid="stFileUploaderDropzone"] button {
+    background-color: #4F6BED !important;
+    border: 1px solid #4F6BED !important;
+    border-radius: 10px !important;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+[data-testid="stFileUploaderDropzone"] button:hover {
+    background-color: #3F58D4 !important;
+    transform: translateY(-2px);
+}
+[data-testid="stFileUploaderDropzone"] button,
+[data-testid="stFileUploaderDropzone"] button * {
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
+}
+[data-testid="stFileUploaderDropzoneInstructions"],
+[data-testid="stFileUploaderDropzoneInstructions"] * {
+    color: #6B7280 !important;
+    -webkit-text-fill-color: #6B7280 !important;
+}
+[data-testid="stFileUploaderFile"],
+[data-testid="stFileUploaderFile"] * {
+    color: #1F2937 !important;
+    -webkit-text-fill-color: #1F2937 !important;
 }
 </style>
 """,
@@ -404,6 +444,10 @@ st.radio(
 )
 step = st.session_state["step"]
 
+# Show the toast after the rerun, so the rerun does not clear it.
+if st.session_state.pop("show_toast", False):
+    st.toast("Analysis complete!", icon="✅")
+
 # Every step stays rendered (so uploads and text are kept); inactive ones are hidden.
 hidden = []
 for k in STEPS:
@@ -504,10 +548,15 @@ with st.container(key="step_resumes"):
                     body = read_pdf(f.getvalue())
                 except Exception:
                     body = ""
-                if body:
-                    resumes[name] = body
-                else:
+                if not body:
                     skipped.append(T.FILE_NO_TEXT.format(name=f.name))
+                else:
+                    # Only real resumes pass. Job descriptions and other files are skipped.
+                    ok, why = check_resume(body, jd_text)
+                    if ok:
+                        resumes[name] = body
+                    else:
+                        skipped.append(T.SKIP_REASONS[why].format(name=f.name))
                 bar.progress((i + 1) / (2 * len(files)))
 
             def on_progress(i, total, name):
@@ -522,10 +571,10 @@ with st.container(key="step_resumes"):
                     "req": req, "results": results, "warns": warns, "skipped": skipped,
                 }
                 st.session_state["goto"] = "results"
+                st.session_state["show_toast"] = True
                 scan_box.empty()
                 bar.empty()
                 status.empty()
-                st.toast("Analysis complete!", icon="✅")
                 st.rerun()
 
             scan_box.empty()
@@ -533,6 +582,7 @@ with st.container(key="step_resumes"):
             status.empty()
             for msg in skipped:
                 st.warning(msg)
+            st.warning(T.NO_VALID)
 
 # ---------- Step 3: results ----------
 with st.container(key="step_results"):
